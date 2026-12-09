@@ -95,7 +95,7 @@
       guardarLocal(llaveSesion+':vinculo',await huellaVinculo(qr,sesion));
     }
     const sinPrenda='Teléfono vinculado. En la caja, abre la prenda y pulsa «Tomar con celular».';
-    async function pulso(){if(subiendo)return;const r=await llamar('estado_fotos_movil',{});if(!r.borrador){borrador='';autorizacion='';prenda.hidden=true;decir(sinPrenda+aviso,aviso?'error':'ok');return}const siguiente=r.borrador.id;if(borradorVisual&&borradorVisual!==siguiente){miniaturas.replaceChildren();progreso.hidden=true;barra.value=0;progresoTexto.textContent=''}borradorVisual=siguiente;borrador=siguiente;autorizacion=r.autorizacion;titulo.textContent=[r.borrador.tipo,r.borrador.estilo,r.borrador.color].filter(Boolean).join(' · ');prenda.hidden=false;decir(r.borrador.fotos+' fotos recibidas por la caja'+aviso,aviso?'error':'ok')}
+    async function pulso(){if(subiendo)return;const r=await llamar('estado_fotos_movil',{});if(!r.borrador){borrador='';autorizacion='';prenda.hidden=true;decir(sinPrenda+aviso,aviso?'error':'ok');return}const siguiente=r.borrador.id;if(borradorVisual&&borradorVisual!==siguiente){miniaturas.replaceChildren();progreso.hidden=true;barra.value=0;progresoTexto.textContent=''}borradorVisual=siguiente;borrador=siguiente;autorizacion=r.autorizacion;titulo.textContent=[r.borrador.tipo,r.borrador.estilo,r.borrador.color].filter(Boolean).join(' · ');prenda.hidden=false;decir(r.borrador.fotos+' fotos confirmadas en la nube. Revisa en el POS cuantas recibio la computadora.'+aviso,aviso?'error':'ok')}
     async function abrirDb(){return await new Promise((ok,no)=>{const r=indexedDB.open('bianca-fotos:'+api.hostname,1);r.onupgradeneeded=()=>r.result.createObjectStore('pendientes',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
     async function escribirCola(operar){
       const db=await abrirDb();
@@ -381,3 +381,4 @@
   </script>
 </body>
 </html>
+
